@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Tracking - BloodBridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="tracking-body">
+    <!-- Header -->
+    <header class="tracking-header">
+        <div class="header-top">
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+            <div class="header-titles">
+                <h1>Request Tracking</h1>
+                <p>Track your blood request in real time</p>
+            </div>
+            <button class="refresh-btn" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+    </header>
+
+    <main class="tracking-main">
+        <!-- Request Summary Card -->
+        <section class="summary-card">
+            <div class="summary-header">
+                <span class="req-id">REQ #84920</span>
+                <span class="status-badge in-progress">In Progress</span>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="label">Patient Name</span>
+                    <span class="value">Sarah Jenkins</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Blood Group</span>
+                    <span class="value blood-group-badge">O+</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Required</span>
+                    <span class="value">2 Units</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Hospital</span>
+                    <span class="value">City General Hosp.</span>
+                </div>
+                <div class="summary-item full-width">
+                    <span class="label">Request Date & Time</span>
+                    <span class="value">Oct 24, 2026 • 10:15 AM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Status Timeline -->
+        <section class="timeline-section">
+            <h2>Live Status</h2>
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="timeline-step completed">
+                    <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="step-line"></div>
+                    <div class="step-content">
+                        <h3>Request Submitted</h3>
+                        <p>Blood request successfully created.</p>
+                        <span class="step-time">10:15 AM</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-step completed">
+                    <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="step-line"></div>
+                    <div class="step-content">
+                        <h3>Hospital Accepted</h3>
+                        <p>City General Hospital has reviewed and accepted.</p>
+                        <span class="step-time">10:22 AM</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-step active pulse-active">
+                    <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="step-line"></div>
+                    <div class="step-content">
+                        <h3>Donor Assigned</h3>
+                        <p>A verified donor is on their way.</p>
+                        <div class="donor-details">
+                            <img src="https://ui-avatars.com/api/?name=Michael+T&background=ff4757&color=fff&rounded=true" alt="Donor" class="donor-avatar">
+                            <div class="donor-info">
+                                <strong>Michael T. (O+)</strong>
+                                <span>Trust Score: 4.8/5 <i class="fa-solid fa-star" style="color: #ffa502;"></i></span>
+                            </div>
+                        </div>
+                        <span class="step-time">ETA: 15 mins</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-step pending">
+                    <div class="step-icon"><i class="fa-solid fa-vial"></i></div>
+                    <div class="step-line"></div>
+                    <div class="step-content">
+                        <h3>Blood Collected</h3>
+                        <p>Waiting for collection from donor.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="timeline-step pending">
+                    <div class="step-icon"><i class="fa-solid fa-truck-medical"></i></div>
+                    <div class="step-content">
+                        <h3>Blood Delivered</h3>
+                        <p>Awaiting successful delivery to hospital.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Updates Info -->
+        <section class="live-updates-card">
+            <div class="updates-header">
+                <h3>Live Progress</h3>
+                <span class="update-time">Last updated: Just now</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-labels">
+                    <span>0%</span>
+                    <span style="font-weight: 600; color: var(--primary-color);">60%</span>
+                    <span>100%</span>
+                </div>
+            </div>
+            <button class="btn-secondary full-width mt-3 map-btn">
+                <i class="fa-solid fa-map-location-dot"></i> Track on Map
+            </button>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons-grid">
+            <button class="action-btn"><i class="fa-solid fa-hospital"></i><br>Contact<br>Hospital</button>
+            <button class="action-btn"><i class="fa-solid fa-phone"></i><br>Call<br>Donor</button>
+            <button class="action-btn share-btn"><i class="fa-solid fa-share-nodes"></i><br>Share<br>Status</button>
+            <button class="action-btn cancel-btn" disabled><i class="fa-solid fa-ban"></i><br>Cancel<br>Request</button>
+        </section>
+        
+        <div class="sos-container mt-3">
+            <button class="btn-sos full-width"><i class="fa-solid fa-phone-volume"></i> Emergency SOS</button>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressFill = document.querySelector('.progress-bar-fill');
+            setTimeout(() => {
+                progressFill.style.width = '60%';
+            }, 500);
+        });
+    </script>
+</body>
+</html>

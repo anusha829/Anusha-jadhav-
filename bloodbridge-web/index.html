@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge - Digital Blood Management System</title>
+    <meta name="description" content="AI-powered blood management system connecting donors, receivers, and hospitals instantly.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-droplet logo-icon"></i>
+            <span>BloodBridge</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#donors">Find Donors</a></li>
+            <li><a href="#requests">Live Requests</a></li>
+            <li><a href="#hospitals">Hospitals</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-sos" id="sosBtn"><i class="fa-solid fa-phone-volume"></i> Emergency SOS</button>
+            <button class="btn-primary" id="loginBtn">Login / Register</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI-Powered Matching</span>
+                <h1>Save a Life Today.<br>Connect Instantly.</h1>
+                <p>Welcome to BloodBridge, your cozy and reliable digital blood management hub. Whether you're a hero looking to donate or a hospital managing inventory, we've got you covered.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="registerDonorBtn">Register as Donor</button>
+                    <button class="btn-secondary" id="requestBloodBtn">Request Blood</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <i class="fa-solid fa-users"></i>
+                    <h3 id="donorCount">12,450+</h3>
+                    <p>Verified Donors</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h3 id="livesCount">8,320</h3>
+                    <p>Lives Saved</p>
+                </div>
+                <div class="stat-card urgent">
+                    <i class="fa-solid fa-bell"></i>
+                    <h3>15</h3>
+                    <p>Urgent Requests Near You</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- AI Match & Features -->
+    <section class="features">
+        <div class="section-header">
+            <h2>Why Choose BloodBridge?</h2>
+            <p>A smart, intuitive, and community-driven approach to blood donation.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>AI Emergency Coordinator</h3>
+                <p>Our AI selects the best donors based on compatibility, distance, health, and availability. Expands search automatically if no response.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3>GPS Navigation</h3>
+                <p>Real-time routing to nearby donors, blood banks, and hospitals integrated right into the platform.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-file-medical"></i></div>
+                <h3>Digital Health Reports</h3>
+                <p>Post-donation certificates, hemoglobin levels, and vitals tracking. Earn a Donor Trust Score and rewards!</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Verified & Private</h3>
+                <p>OTP & ID verification ensures authenticity. Exact addresses remain hidden until requests are accepted.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Dashboard / Community Board -->
+    <section class="community-board" id="requests">
+        <div class="board-header">
+            <h2>Live Community Board</h2>
+            <div class="blood-inventory">
+                <span>Current Hospital Stock:</span>
+                <span class="blood-type">O+ (12)</span>
+                <span class="blood-type">A- (4)</span>
+                <span class="blood-type">B+ (18)</span>
+                <span class="blood-type critical">AB- (1)</span>
+            </div>
+        </div>
+        
+        <div class="requests-container" id="liveRequests">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h2>Join the Community</h2>
+            <div class="role-selector">
+                <div class="role-card active" data-role="donor">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <p>Donor</p>
+                </div>
+                <div class="role-card" data-role="receiver">
+                    <i class="fa-solid fa-bed-pulse"></i>
+                    <p>Receiver</p>
+                </div>
+                <div class="role-card" data-role="hospital">
+                    <i class="fa-solid fa-hospital"></i>
+                    <p>Hospital</p>
+                </div>
+            </div>
+            <form id="authForm" class="form-cozy">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Blood Group</label>
+                    <select required>
+                        <option value="">Select...</option>
+                        <option value="A+">A+</option>
+                        <option value="O+">O+</option>
+                        <option value="B+">B+</option>
+                        <option value="AB+">AB+</option>
+                        <option value="A-">A-</option>
+                        <option value="O-">O-</option>
+                        <option value="B-">B-</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number (OTP Verification)</label>
+                    <input type="tel" placeholder="+91 9876543210" required>
+                </div>
+                <!-- Extended Health Profile (Donor only) -->
+                <div id="extendedProfile" style="display: block;">
+                    <div class="input-group">
+                        <label>Hemoglobin (Hb) Level & Weight</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" placeholder="Hb (e.g. 14.5)">
+                            <input type="text" placeholder="Weight (kg)">
+                        </div>
+                    </div>
+                </div>
+                <!-- Prescription Upload (Receiver only) -->
+                <div id="prescriptionUpload" style="display: none;">
+                    <div class="input-group">
+                        <label>Doctor's Prescription (Required)</label>
+                        <input type="file" accept="image/*,.pdf" style="padding:10px; border:1px solid #ddd; border-radius: 8px;">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary full-width">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SOS Modal -->
+    <div class="modal-overlay" id="sosModal">
+        <div class="modal-content sos-alert">
+            <button class="close-modal" id="closeSos"><i class="fa-solid fa-xmark"></i></button>
+            <i class="fa-solid fa-triangle-exclamation pulse-icon"></i>
+            <h2>Emergency Protocol Activated</h2>
+            <p>Our AI Emergency Coordinator is now alerting all compatible donors within a 5km radius.</p>
+            <div class="sos-progress">
+                <div class="progress-bar" id="sosProgressBar"></div>
+            </div>
+            <p class="status-text" id="sosStatus">Scanning for matches... (0 found)</p>
+            <button class="btn-secondary" id="cancelSos">Cancel Request</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Match - BloodBridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="tracking-body ai-match-body">
+    <!-- Header -->
+    <header class="tracking-header">
+        <div class="header-top">
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+            <div class="header-titles">
+                <h1>AI Smart Match</h1>
+                <p>Find the best donor for your request</p>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="icon-btn"><i class="fa-solid fa-filter"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="tracking-main">
+        <!-- Request Summary Card -->
+        <section class="summary-card ai-summary-card">
+            <div class="summary-header">
+                <span class="req-id">Request Details</span>
+                <span class="status-badge urgent-badge"><i class="fa-solid fa-triangle-exclamation"></i> Urgent Priority</span>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="label">Required Blood Group</span>
+                    <span class="value blood-group-badge">O-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Required Units</span>
+                    <span class="value">3 Units</span>
+                </div>
+                <div class="summary-item full-width">
+                    <span class="label">Hospital & Location</span>
+                    <span class="value"><i class="fa-solid fa-location-dot" style="color: var(--primary-color);"></i> Apollo City Hospital (2.5 km)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Chips -->
+        <section class="filter-chips">
+            <button class="chip active">Highest Compatibility</button>
+            <button class="chip">Distance</button>
+            <button class="chip">Verified Only</button>
+            <button class="chip">Highest Trust Score</button>
+            <button class="chip">Availability</button>
+        </section>
+
+        <!-- Recommended Donors -->
+        <section class="donors-list">
+            
+            <!-- Donor Card 1 -->
+            <div class="donor-card">
+                <div class="donor-header">
+                    <div class="donor-profile">
+                        <img src="https://ui-avatars.com/api/?name=David+M&background=ff4757&color=fff&rounded=true" alt="David M" class="donor-avatar">
+                        <div class="donor-info">
+                            <strong>David M. <i class="fa-solid fa-circle-check verified-icon"></i></strong>
+                            <div class="donor-meta">
+                                <span class="blood-group-badge small">O-</span>
+                                <span>28 yrs, M</span>
+                                <span><i class="fa-solid fa-star" style="color: #ffa502;"></i> 4.9 Trust Score</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compatibility-score">
+                        <div class="circular-progress" style="background: conic-gradient(var(--success) 98%, var(--border-color) 0);">
+                            <div class="inner-circle">98%</div>
+                        </div>
+                        <span class="score-label excellent">Excellent Match</span>
+                    </div>
+                </div>
+
+                <div class="donor-stats">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-map-pin"></i> 
+                        <span>1.2 km away</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-bolt" style="color: var(--primary-color);"></i>
+                        <span>ETA: 5 mins</span>
+                    </div>
+                </div>
+
+                <div class="ai-explanation">
+                    <h4><i class="fa-solid fa-wand-magic-sparkles"></i> AI Selection Reason:</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-check text-success"></i> Perfect blood group match (O- universal)</li>
+                        <li><i class="fa-solid fa-check text-success"></i> Eligible to donate today (Last donation: 4 mos ago)</li>
+                        <li><i class="fa-solid fa-check text-success"></i> Very close to hospital & available</li>
+                    </ul>
+                </div>
+
+                <div class="donor-actions">
+                    <button class="action-btn-small"><i class="fa-regular fa-user"></i> Profile</button>
+                    <button class="action-btn-small"><i class="fa-solid fa-phone"></i> Contact</button>
+                    <button class="action-btn-small"><i class="fa-solid fa-location-arrow"></i> Navigate</button>
+                    <button class="btn-primary full-width"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
+                </div>
+            </div>
+
+            <!-- Donor Card 2 -->
+            <div class="donor-card">
+                <div class="donor-header">
+                    <div class="donor-profile">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+K&background=6c5ce7&color=fff&rounded=true" alt="Sarah K" class="donor-avatar">
+                        <div class="donor-info">
+                            <strong>Sarah K. <i class="fa-solid fa-circle-check verified-icon"></i></strong>
+                            <div class="donor-meta">
+                                <span class="blood-group-badge small">O-</span>
+                                <span>31 yrs, F</span>
+                                <span><i class="fa-solid fa-star" style="color: #ffa502;"></i> 4.7 Trust Score</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compatibility-score">
+                        <div class="circular-progress" style="background: conic-gradient(var(--info) 85%, var(--border-color) 0);">
+                            <div class="inner-circle">85%</div>
+                        </div>
+                        <span class="score-label good">Good Match</span>
+                    </div>
+                </div>
+
+                <div class="donor-stats">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-map-pin"></i> 
+                        <span>3.8 km away</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>ETA: 18 mins</span>
+                    </div>
+                </div>
+
+                <div class="ai-explanation">
+                    <h4><i class="fa-solid fa-wand-magic-sparkles"></i> AI Selection Reason:</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-check text-success"></i> Exact blood group match</li>
+                        <li><i class="fa-solid fa-check text-success"></i> High trust score & verified profile</li>
+                        <li><i class="fa-solid fa-triangle-exclamation text-warning"></i> Slightly farther distance</li>
+                    </ul>
+                </div>
+
+                <div class="donor-actions">
+                    <button class="action-btn-small"><i class="fa-regular fa-user"></i> Profile</button>
+                    <button class="action-btn-small"><i class="fa-solid fa-phone"></i> Contact</button>
+                    <button class="action-btn-small"><i class="fa-solid fa-location-arrow"></i> Navigate</button>
+                    <button class="btn-primary full-width"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
+                </div>
+            </div>
+
+            <!-- Empty State (Hidden by default, used for demonstration) -->
+            <!-- 
+            <div class="empty-state">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/not-found-4064375-3363936.png" alt="No donors found" style="max-width: 200px;">
+                <h3>No suitable donors found nearby</h3>
+                <p>Try expanding the search radius or changing the filters to find more donors.</p>
+                <button class="btn-secondary"><i class="fa-solid fa-rotate-right"></i> Search Again</button>
+            </div>
+            -->
+            
+        </section>
+    </main>
+</body>
+</html>

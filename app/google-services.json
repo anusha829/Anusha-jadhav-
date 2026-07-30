@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "976125141480",
+    "project_id": "blood-bridge-1fbc8",
+    "storage_bucket": "blood-bridge-1fbc8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:976125141480:android:21d66c29da4742451fc45d",
+        "android_client_info": {
+          "package_name": "com.anusha.blooodbridge"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "976125141480-4e2gn06h5qkoisufvnkdm6vc03it6mn5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.anusha.blooodbridge",
+            "certificate_hash": "c4b115f2119dd9ddabacf99da755c0ef80af225e"
+          }
+        },
+        {
+          "client_id": "976125141480-geb57ch6p3klcjfivfh8oqgrnnqhbd8c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQxukkV3Z3oUJI6ZDtRLf5Qgw5Uw82Sf0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "976125141480-geb57ch6p3klcjfivfh8oqgrnnqhbd8c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
